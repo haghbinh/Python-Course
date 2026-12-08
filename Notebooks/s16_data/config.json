@@ -1,0 +1,11 @@
+{
+  "model": "logistic_regression",
+  "learning_rate": 0.01,
+  "epochs": 50,
+  "layers": [
+    64,
+    32
+  ],
+  "use_bias": true,
+  "notes": null
+}
