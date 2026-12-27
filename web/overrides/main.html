@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "macros.html" import link with context %}
+{% block extrahead %}
+<style>:root{--hero:{{ course.COLOR }};--spark:{{ course.SPARK }}}</style>
+{% endblock %}
+{% block site_nav %}
+{% if session and page.toc %}
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+  <div class="md-sidebar__scrollwrap"><div class="md-sidebar__inner">{% include "partials/toc.html" %}</div></div>
+</div>
+{% endif %}
+{% endblock %}
+{% block hero %}
+{% if session %}
+<header class="cm-band cm-wide">
+  <p class="cm-crumb"><a href="{{ 'index.html' | url }}">{{ course.COURSE_TITLE }}</a> / {{ part.label }}: {{ part.title }}</p>
+  <div class="cm-row">
+    <h1>{% if session.number %}{{ session.unit }} <bdi dir="ltr">{{ session.number }}</bdi>: {% endif %}{{ session.title }}</h1>
+    <div class="cm-btns">
+      {% if not session.draft %}<a href="{{ ('pdf/' ~ session.pdf) | url }}" download>PDF این {{ course.UNIT }}</a>{% endif %}
+      {% if session.notebook %}<a href="{{ link(session.notebook) }}" download>نوت‌بوک</a>{% endif %}
+      <a href="{{ ('pdf/' ~ course.ALL_PDF) | url }}" download>PDF همهٔ {{ course.UNIT }}‌ها</a>
+    </div>
+  </div>
+  <nav class="cm-ticks" aria-label="همهٔ {{ course.UNIT }}‌ها">
+    {% for p in parts %}<span style="flex:{{ p.sessions | length }}">{% for s in p.sessions %}<a href="{{ link(s.page) }}" title="{{ s.label }}" aria-label="{{ s.label }}" class="{{ 'n' if s == session else 'd' if sessions.index(s) < position }}"{% if s == session %} aria-current="page"{% endif %}></a>{% endfor %}</span>{% endfor %}
+  </nav>
+</header>
+{% endif %}
+{% endblock %}
+{% block content %}
+{% if session and page.toc %}
+<details class="cm-toc"><summary>در این {{ course.UNIT }}</summary><ul>
+  {% for h in page.toc %}<li><a href="{{ h.url }}">{{ h.title }}</a></li>{% endfor %}
+</ul></details>
+{% endif %}
+{% if session and session.draft %}<p class="cm-draft">این {{ course.UNIT }} هنوز در دست تهیه است.</p>{% endif %}
+{{ page.content }}
+{% if session %}
+<nav class="cm-pn" aria-label="قبلی و بعدی">
+  {% if before %}<a href="{{ link(before.page) }}" rel="prev"><small>قبلی</small>{{ before.title }}</a>{% else %}<span></span>{% endif %}
+  {% if after %}<a href="{{ link(after.page) }}" rel="next"><small>بعدی</small>{{ after.title }}</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
+{% block footer %}
+<footer class="cm-foot cm-wide">
+  <span>{{ course.COURSE_TITLE }}، {{ kit.INSTRUCTOR }}، {{ kit.UNIVERSITY }}</span>
+  <a href="mailto:{{ kit.EMAIL }}">{{ kit.EMAIL }}</a>
+</footer>
+{% endblock %}

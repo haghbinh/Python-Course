@@ -1,0 +1,42 @@
+{% extends "main.html" %}
+{% from "macros.html" import link with context %}
+{% block hero %}
+<header class="cm-hero cm-wide">
+  <div>
+    <h1>{{ course.COURSE_TITLE }}</h1>
+    <p class="cm-en" lang="en">{{ course.COURSE_EN }}</p>
+    <p>{{ course.DESCRIPTION }}</p>
+    <div class="cm-btns">
+      <a href="{{ link(sessions[0].page) }}">شروع مطالعه</a>
+      <a href="{{ ('pdf/' ~ course.ALL_PDF) | url }}" download>PDF کامل</a>
+      <a href="{{ config.repo_url }}">گیت‌هاب</a>
+    </div>
+  </div>
+  {{ figure }}
+</header>
+{% endblock %}
+{% block site_nav %}{% endblock %}
+{% block container %}
+<div class="cm-home">
+  <nav class="cm-map" aria-label="نقشهٔ درس">
+    {% for p in parts %}<a href="#part-{{ loop.index0 }}" style="--n:{{ p.sessions | length }}"><span><b>{{ p.label }}</b> {{ p.title }}</span></a>{% endfor %}
+  </nav>
+  <dl class="cm-facts">{% for k, v in course.FACTS %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+  {% for p in parts %}
+  <section class="cm-part" id="part-{{ loop.index0 }}">
+    <h2>{{ p.label }}: {{ p.title }}</h2>
+    {% if p.text %}<p>{{ p.text }}</p>{% endif %}
+    <ul>
+      {% for s in p.sessions %}
+      <li{% if not s.number %} class="p"{% endif %}>
+        {% if s.number %}<bdi class="cm-num" dir="ltr">{{ s.number }}</bdi>{% endif %}
+        <div><a href="{{ link(s.page) }}">{{ s.title }}</a></div>
+        <div class="cm-dl">{% if s.notebook %}<a href="{{ link(s.notebook) }}" download aria-label="نوت‌بوک {{ s.label }}">نوت‌بوک</a>{% endif %}{% if s.draft %}<span>در دست تهیه</span>{% else %}<a href="{{ ('pdf/' ~ s.pdf) | url }}" download aria-label="PDF {{ s.label }}">PDF</a>{% endif %}</div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <article class="cm-notes md-typeset">{{ page.content }}</article>
+</div>
+{% endblock %}
