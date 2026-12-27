@@ -1,3 +1,4 @@
 # Obsidian (settings, plugins, trash)
 .obsidian/
 .trash/
+__pycache__/
