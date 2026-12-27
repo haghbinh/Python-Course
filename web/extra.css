@@ -1,0 +1,64 @@
+/* Code and math stay left-to-right inside the RTL page. */
+.md-typeset pre,
+.md-typeset code,
+.md-typeset .highlight,
+.md-typeset .arithmatex {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* Each \text{...} inside a formula is its own bidi island: Persian text
+   reads right-to-left inside it, but the formula keeps its left-to-right order. */
+.md-typeset mjx-mtext {
+  unicode-bidi: plaintext;
+}
+
+.md-typeset div.arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.md-typeset img {
+  display: block;
+  margin: 1em auto;
+  max-width: 100%;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.75rem;
+}
+
+/* ---------- Printing / PDF ---------- */
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cm-band, .cm-hero, .cm-toc, .cm-pn, .cm-foot, .cm-draft,
+  .md-typeset .headerlink,
+  .md-clipboard,
+  .md-code__nav,
+  .md-code__button {
+    display: none !important;
+  }
+  /* long code lines wrap instead of being cut off */
+  .md-typeset pre > code {
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: visible;
+  }
+  .md-typeset div.arithmatex,
+  .md-typeset__scrollwrap,
+  .md-typeset__table {
+    overflow: visible !important;
+  }
+  .md-typeset img,
+  .md-typeset pre,
+  .md-typeset table {
+    break-inside: avoid;
+  }
+  .md-typeset h1, .md-typeset h2, .md-typeset h3 {
+    break-after: avoid;
+  }
+}

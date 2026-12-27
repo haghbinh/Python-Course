@@ -1,0 +1,76 @@
+# The course website (GitHub Pages). Built by .github/workflows/pages.yml:
+# web/prepare_docs.py copies the notes into docs/ (the notes are not changed),
+# MkDocs builds the pages, and web/make_pdfs.py makes the PDFs.
+# The menu comes from the tables in README.md; see web/course.py.
+site_name: پایتون برای علوم داده
+site_description: جزوه‌های درس پایتون برای علوم داده، دکتر حسین حق‌بین، دانشگاه خلیج فارس
+site_url: https://haghbinh.github.io/Python-Course/
+repo_url: https://github.com/haghbinh/Python-Course
+edit_uri: ""
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+
+theme:
+  name: material
+  custom_dir: web/overrides
+  language: fa
+  direction: rtl
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: حالت تیره
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: حالت روشن
+  features:
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+
+hooks:
+  - web/hooks.py
+
+plugins:
+  - search
+  - callouts
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+  - footnotes
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+extra_css:
+  - assets/extra.css
+  - assets/map.css
+
+extra_javascript:
+  - assets/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
