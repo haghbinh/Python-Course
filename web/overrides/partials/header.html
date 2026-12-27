@@ -1,6 +1,6 @@
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner cm-wide" aria-label="{{ lang.t('header') }}">
-    <a class="cm-brand" href="{{ kit.HOME_URL }}">{{ kit.INSTRUCTOR }}</a>
+    <a class="cm-brand" href="{{ kit.HOME_URL }}" title="صفحهٔ اصلی" aria-label="صفحهٔ اصلی {{ kit.INSTRUCTOR }}">{% include ".icons/material/home.svg" %}{{ kit.INSTRUCTOR }}</a>
     <div class="cm-courses">
       {% for key, name, short, folder in kit.COURSES %}
       <a href="{{ kit.HOME_URL }}{{ folder }}/"{% if key == course.KEY %} aria-current="true"{% endif %}><span class="lg">{{ name }}</span><span class="sm">{{ short }}</span></a>
