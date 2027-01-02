@@ -1,0 +1,6 @@
+product,category,price,stock,value,in_stock
+laptop,computer,850,12,10200,True
+phone,mobile,420,30,12600,True
+tablet,mobile,310,0,0,False
+monitor,computer,190,7,1330,True
+mouse,accessory,25,150,3750,True
